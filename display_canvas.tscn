@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bm2ktmg8b2qth"]
+
+[node name="DisplayCanvas" type="CanvasLayer"]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = -135.0
+offset_top = -74.0
+offset_right = 134.0
+offset_bottom = 78.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -442.0
+offset_bottom = 239.0
+grow_horizontal = 0
+
+[node name="Health" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Class Name" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Strength" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Wisdom" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Intelligence" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Dexterity" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Constitution" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Charisma" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="VBoxContainer"]
+layout_mode = 2

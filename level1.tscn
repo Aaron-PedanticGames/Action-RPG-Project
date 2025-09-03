@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://yandxm8xxwy"]
+
+[ext_resource type="PackedScene" uid="uid://bxhgrestiwfoc" path="res://player.tscn" id="1_dopym"]
+[ext_resource type="Texture2D" uid="uid://jl4gxmo8v6a4" path="res://craftpix-net-688848-cave-tileset-top-down-pixel-art/Tiled_files/Ground.png" id="2_ootpb"]
+[ext_resource type="Script" uid="uid://xj2likil40h1" path="res://ClassResource.gd" id="2_v38iq"]
+[ext_resource type="PackedScene" uid="uid://b31s5okde5wx5" path="res://goblin.tscn" id="4_v38iq"]
+
+[sub_resource type="Resource" id="Resource_v8kj3"]
+script = ExtResource("2_v38iq")
+class_name_str = "Base Class"
+description = "A standard adventurer."
+base_level = 1
+experience = 0.0
+experience_to_level = 100.0
+metadata/_custom_type_script = "uid://xj2likil40h1"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_dopym")]
+z_index = 1
+class_name_str = SubResource("Resource_v8kj3")
+
+[node name="Ground" type="Sprite2D" parent="."]
+position = Vector2(8, 45)
+texture = ExtResource("2_ootpb")
+
+[node name="Node2D" parent="." instance=ExtResource("4_v38iq")]

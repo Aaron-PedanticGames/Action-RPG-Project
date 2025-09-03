@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://co6c5ry01s68w"]
+
+[ext_resource type="Script" uid="uid://dntc3c582m5w8" path="res://demo/agents/scripts/hitbox.gd" id="1_74bdg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ynd"]
+
+[node name="Hitbox" type="Area2D"]
+script = ExtResource("1_74bdg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e4ynd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,79 @@
+[gd_resource type="BehaviorTree" load_steps=19 format=3 uid="uid://cj77rnkknly8k"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_fkgqi"]
+
+[sub_resource type="GDScript" id="GDScript_ohxew"]
+
+[sub_resource type="BBVariant" id="BBVariant_vn0w7"]
+saved_value = null
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_qj82t"]
+variable = &"goblin.health"
+check_type = 2
+value = SubResource("BBVariant_vn0w7")
+script = SubResource("GDScript_ohxew")
+
+[sub_resource type="BTSequence" id="BTSequence_ks27d"]
+custom_name = "Sequence (Death)"
+children = [SubResource("BTCheckVar_qj82t")]
+
+[sub_resource type="BBVariant" id="BBVariant_q0tyw"]
+type = 2
+saved_value = 3
+resource_name = "3"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_sbx1x"]
+variable = &"goblin.health"
+check_type = 1
+value = SubResource("BBVariant_q0tyw")
+
+[sub_resource type="BTSequence" id="BTSequence_m8xso"]
+custom_name = "Sequence (Flee)"
+children = [SubResource("BTCheckVar_sbx1x")]
+
+[sub_resource type="BBVariant" id="BBVariant_pfkev"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_w2gse"]
+variable = &"AlliesInRange"
+value = SubResource("BBVariant_pfkev")
+
+[sub_resource type="BTSequence" id="BTSequence_8bkwy"]
+custom_name = "Sequence (CallBackUp)"
+children = [SubResource("BTCheckVar_w2gse")]
+
+[sub_resource type="BBVariant" id="BBVariant_rq5a4"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_85faq"]
+variable = &"PlayerInRange"
+value = SubResource("BBVariant_rq5a4")
+
+[sub_resource type="BTSequence" id="BTSequence_yfmuf"]
+custom_name = "Sequence (Attack)"
+children = [SubResource("BTCheckVar_85faq")]
+
+[sub_resource type="BBVariant" id="BBVariant_8xdyh"]
+type = 1
+saved_value = false
+resource_name = "<null>"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_bq8v4"]
+variable = &"PlayerInRange"
+value = SubResource("BBVariant_8xdyh")
+
+[sub_resource type="BTSequence" id="BTSequence_ukdf2"]
+custom_name = "Sequence (ReturnToIdle)"
+children = [SubResource("BTCheckVar_bq8v4")]
+
+[sub_resource type="BTSelector" id="BTSelector_58sqo"]
+children = [SubResource("BTSequence_ks27d"), SubResource("BTSequence_m8xso"), SubResource("BTSequence_8bkwy"), SubResource("BTSequence_yfmuf"), SubResource("BTSequence_ukdf2")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_fkgqi")
+root_task = SubResource("BTSelector_58sqo")
